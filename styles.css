@@ -59,7 +59,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   justify-self: center; font-style: normal; font-weight: 600; color: #fff; text-decoration: none;
   border-bottom: 2px solid currentColor; padding-bottom: .1em;
 }
-.cover-section:hover { border-bottom-width: 4px; }
+.cover-section { transition: color .15s; }
+.cover-section:hover, .cover-section:focus-visible { color: #ffd60a; border-bottom-width: 4px; }
 @media (max-width: 30rem) {
   .cover-top { grid-template-columns: 1fr 1fr; row-gap: .9rem; }
   .cover-section { grid-column: 1 / -1; grid-row: 2; }
