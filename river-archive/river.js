@@ -296,8 +296,7 @@ const RIVER = {
     const rivers = [...new Set(spots.map(s => s.river).filter(Boolean))];
     $("map-text").textContent = spots.length + (spots.length === 1 ? " spot" : " spots") +
       (rivers.length ? " along the " + (rivers.length > 1 ? rivers.slice(0, -1).map(r => r.replace(/ River$/, "")).join(", ") + " and " + rivers[rivers.length - 1].replace(/ River$/, "") + " Rivers" : rivers[0]) : "") +
-      " in Williamstown, Massachusetts, numbered from upstream to downstream. Choose one to list what was recorded there." +
-      (offMap.length ? " " + offMap.length + (offMap.length === 1 ? " recording isn’t" : " recordings aren’t") + " on the map because the location is missing or falls outside it." : "");
+      " in Williamstown, Massachusetts, numbered from upstream to downstream. Choose one to listen to what was recorded there.";
     $("spot-key").innerHTML = spots.map(s => {
       const titles = s.recs.map(r => r.title).filter(Boolean).sort((a, b) => collator.compare(sortKey(a), sortKey(b)));
       const more = s.recs.length - Math.min(2, titles.length);
