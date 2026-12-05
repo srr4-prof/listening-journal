@@ -56,11 +56,16 @@ const RIVER = {
       return {
         i, title: get(r, "title"), who: get(r, "who"), date, time: get(r, "time"),
         lat: get(r, "lat"), lon: get(r, "lon"), water: get(r, "water"), mic: get(r, "mic"), desc: get(r, "desc"), kw: get(r, "kw"),
-        file, id: "rec-" + (file || ("row-" + (i + 2))),
+        file, id: "",
         src: file ? RIVER.AUDIO_BASE + encodeURIComponent(file) + RIVER.AUDIO_EXT : "",
         state: file ? "unknown" : "missing", duration: null
       };
-    }).filter(x => x.who || x.title || x.desc);
+    }).filter(x => x.who || x.title || x.desc).map((x, k, all) => {
+      // Link addresses come from the title (never the file name, which holds the recordist's name)
+      const base = "rec-" + ((x.title || "untitled").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "untitled");
+      let id = base, n = 2; while (all.slice(0, k).some(y => y.id === id)) id = base + "-" + n++;
+      x.id = id; return x;
+    });
   }
 
   function sortKey(t) { return (t || "").replace(/^(the|a|an)\s+/i, ""); }
