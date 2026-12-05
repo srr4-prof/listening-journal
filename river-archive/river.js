@@ -103,11 +103,37 @@ const RIVER = {
 
     render();
     renderMap();
+    renderCredits();
     let resizeTimer = null;
     window.addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(renderMap, 150); });
     const h = location.hash.slice(1);
     if (h.startsWith("rec-")) { const el = document.getElementById(h); if (el) { el.classList.add("is-target"); el.scrollIntoView({ block: "center" }); } }
     if (/^spot-\d+$/.test(h)) goSpot(+h.slice(5), false);
+  }
+
+  // ---------- credits ----------
+  // Everyone in the "Recorded by" column, grouped by semester (Fall: Sep–Dec, Spring: Jan–May, Summer: Jun–Aug)
+  function semesterOf(iso) {
+    const m = (iso || "").match(/^(\d{4})-(\d{2})/); if (!m) return null;
+    const mo = +m[2], name = mo >= 9 ? "Fall" : mo <= 5 ? "Spring" : "Summer";
+    return { label: name + " " + m[1], key: m[1] + "-" + (mo >= 9 ? 3 : mo <= 5 ? 1 : 2) };
+  }
+  const surname = n => n.trim().split(/\s+/).slice(1).join(" ") || n;
+  function renderCredits() {
+    const terms = new Map();
+    recs.forEach(r => {
+      const names = r.who.split(/\s*(?:,|&|\band\b)\s*/).map(n => n.trim()).filter(known);
+      if (!names.length) return;
+      const t = semesterOf(r.date) || { label: "Undated", key: "0" };
+      if (!terms.has(t.key)) terms.set(t.key, { label: t.label, names: new Set() });
+      names.forEach(n => terms.get(t.key).names.add(n));
+    });
+    if (!terms.size) return;
+    $("credits-list").innerHTML = [...terms.entries()].sort((a, b) => b[0].localeCompare(a[0])).map(([, t]) =>
+      '<div class="term"><h3>' + esc(t.label) + '</h3><ul>' +
+      [...t.names].sort((a, b) => collator.compare(surname(a), surname(b)) || collator.compare(a, b)).map(n => "<li>" + esc(n) + "</li>").join("") +
+      "</ul></div>").join("");
+    $("credits").hidden = false;
   }
 
   // ---------- map ----------
