@@ -1,0 +1,203 @@
+/* River Archive: builds on ../styles.css (colours, Fraunces, cover, search, colophon). */
+
+/* Forest green cover with white type; the archive itself is black on white with forest green accents */
+:root {
+  --forest: #1e5631;
+  --paper: #ffffff;
+  --blue: #1e5631;       /* accent: forest green */
+  --blue-deep: #143d22;
+  --ink: #000000;
+  --quiet: #2e3a33;
+  --faint: #8aa394;
+  --edge: #d5e0d8;
+}
+::selection { background: #1e5631; color: #fff; }
+.cover { background: var(--forest); }
+.cover-foot .open { white-space: nowrap; }
+
+.archive { padding: clamp(2.5rem, 7vw, 6rem) clamp(1.25rem, 5vw, 4rem) 6rem; max-width: 64rem; margin: 0 auto; }
+.archive-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1.5rem 3rem; }
+.archive h2 {
+  margin: 0; color: var(--blue);
+  font-weight: 800; font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 0;
+  font-size: clamp(2.6rem, 6vw, 4.5rem); line-height: 1; letter-spacing: -.03em;
+}
+
+/* Filters: microphones as a ruled strip, like the Listening Journal's letters */
+.controls {
+  margin: clamp(2rem, 5vw, 3rem) 0 0; padding: .9rem 0;
+  border-top: 2px solid var(--blue); border-bottom: 2px solid var(--blue);
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem 2rem;
+}
+.mics { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 1rem; }
+.controls-label { font-style: italic; color: var(--quiet); font-size: 1rem; }
+#mics { display: flex; flex-wrap: wrap; gap: .35rem; }
+#mics button {
+  font-size: 1.05rem; line-height: 1; padding: .45em .7em; border-radius: 999px;
+  border: 1.5px solid var(--blue); color: var(--blue); background: transparent;
+}
+#mics button[aria-pressed="true"] { background: var(--blue); color: var(--paper); }
+#mics button:hover { background: var(--edge); }
+#mics button[aria-pressed="true"]:hover { background: var(--blue-deep); }
+.selects { display: flex; flex-wrap: wrap; gap: .6rem 1.5rem; }
+.selects label { font-style: italic; color: var(--quiet); font-size: 1rem; display: flex; align-items: baseline; gap: .5rem; }
+.selects select {
+  font: inherit; font-style: normal; color: var(--ink); font-size: 1.05rem;
+  border: 0; border-bottom: 2px solid var(--blue); background: transparent; padding: .15em .2em; border-radius: 0;
+}
+
+.license { margin: 1rem 0 0; max-width: 46rem; font-size: 1.05rem; line-height: 1.5; color: var(--ink); }
+.license a { color: inherit; text-underline-offset: .2em; }
+.archive .status { margin: .9rem 0 1.5rem; min-height: 1.6em; color: var(--quiet); font-style: italic; font-size: 1.05rem; }
+.archive .status button { font-style: italic; text-decoration: underline; color: var(--quiet); }
+
+/* Date headings */
+.day { display: grid; grid-template-columns: minmax(5rem, 9rem) 1fr; gap: 0 2rem; border-top: 1px solid var(--edge); padding-top: 1.2rem; }
+.day-label {
+  margin: 0; color: var(--blue); position: sticky; top: 1rem; align-self: start;
+  font-weight: 900; font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
+  font-size: clamp(2.6rem, 5vw, 4rem); line-height: .85; letter-spacing: -.03em;
+}
+.day-label.is-word { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+.day-label small { display: block; margin-top: .4rem; font-size: 1rem; font-weight: 400; font-style: italic; color: var(--quiet); letter-spacing: 0; font-variation-settings: "opsz" 14; }
+.recs { list-style: none; margin: 0; padding: 0; }
+.day + .day { margin-top: 1rem; }
+
+/* One recording */
+.rec {
+  display: grid; grid-template-columns: 3.25rem 1fr; gap: .2rem 1.1rem;
+  padding: 1.1rem 0 1.6rem; border-bottom: 1px solid var(--edge);
+  scroll-margin-top: 1rem;
+}
+.rec:last-child { border-bottom: 0; }
+.rec.is-target { background: linear-gradient(var(--edge), var(--edge)) no-repeat; background-size: 100% 100%; outline: 6px solid var(--edge); }
+
+.play {
+  grid-row: 1 / span 2; width: 3.25rem; height: 3.25rem; border-radius: 50%;
+  border: 2px solid var(--blue); color: var(--blue); display: grid; place-items: center;
+  transition: background .15s ease, color .15s ease;
+}
+.play svg { width: 1.15rem; height: 1.15rem; display: block; }
+.play:hover { background: var(--edge); }
+.rec.playing .play { background: var(--blue); color: var(--paper); }
+.play[aria-disabled="true"] { border-color: var(--faint); color: var(--faint); cursor: default; background: none; }
+
+.rec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .1rem 1rem; }
+.rec h4 {
+  margin: 0; font-weight: 700; font-variation-settings: "opsz" 72, "SOFT" 30, "WONK" 0;
+  font-size: clamp(1.35rem, 2.6vw, 1.7rem); line-height: 1.15; letter-spacing: -.01em; color: var(--ink);
+}
+.rec h4 .untitled { font-style: italic; font-weight: 400; color: var(--quiet); }
+.rec.playing h4 { color: var(--blue); }
+.clock { font-variant-numeric: tabular-nums oldstyle-nums; color: var(--quiet); font-size: 1rem; white-space: nowrap; }
+.meta { margin: .15rem 0 0; font-style: italic; color: var(--quiet); font-size: 1.02rem; }
+
+/* The river line: a gentle wave that fills with blue as the recording plays.
+   An invisible slider sits on top of it for scrubbing and keyboard use. */
+.wave { position: relative; height: 1.6rem; margin: .55rem 0 .2rem; grid-column: 2; }
+.wave svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; }
+.wave path { fill: none; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.wave .rest { stroke: var(--faint); }
+.wave .done { stroke: var(--blue); stroke-width: 2.5; }
+.wave input {
+  position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer;
+}
+.wave input:disabled { cursor: default; }
+.wave input:focus-visible + .focus-ring { outline: 3px solid var(--blue); outline-offset: 4px; }
+.focus-ring { position: absolute; inset: 0; pointer-events: none; border-radius: 2px; }
+.rec.playing .wave svg .flow { animation: flow 2.4s linear infinite; }
+@keyframes flow { from { transform: translateX(0); } to { transform: translateX(-80px); } }
+@media (prefers-reduced-motion: reduce) { .rec.playing .wave svg .flow { animation: none; } }
+
+.desc { grid-column: 2; margin: .5rem 0 0; font-size: 1.12rem; line-height: 1.6; max-width: 40rem; }
+.extra { grid-column: 2; margin: .5rem 0 0; display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; font-size: .98rem; color: var(--quiet); }
+.extra .kw { font-style: italic; }
+.extra a { color: var(--quiet); text-underline-offset: .2em; }
+.extra a:hover { color: var(--blue); }
+.note { grid-column: 2; margin: .4rem 0 0; font-style: italic; color: var(--quiet); font-size: .95rem; }
+
+mark { background: none; color: var(--blue); font-weight: 700; }
+
+.archive .colophon a { color: var(--quiet); font-style: italic; }
+
+@media (max-width: 40rem) {
+  .day { grid-template-columns: 1fr; }
+  .day-label { position: static; margin-bottom: .4rem; font-size: 2.6rem; }
+  .rec { grid-template-columns: 2.75rem 1fr; gap: .2rem .8rem; }
+  .play { width: 2.75rem; height: 2.75rem; }
+  .wave, .desc, .extra, .note { grid-column: 1 / -1; }
+  .controls { align-items: flex-start; }
+}
+
+.search input::placeholder { color: #5f6f65; }
+.selects select option { background: var(--paper); color: var(--ink); }
+
+.archive:focus { outline: none; }
+/* Windows high-contrast mode */
+@media (forced-colors: active) {
+  .play, #mics button { border: 2px solid ButtonText; }
+  .rec.playing .play, #mics button[aria-pressed="true"] { background: Highlight; color: HighlightText; forced-color-adjust: none; }
+  .wave .rest { stroke: CanvasText; }
+  .wave .done { stroke: Highlight; }
+}
+
+/* ---------- Map of recording spots ---------- */
+.river-map { margin: 2.5rem 0 0; border-top: 1px solid var(--edge); padding-top: 1.5rem; }
+.river-map[hidden], .map-frame[hidden] { display: none; }
+.maps { display: grid; grid-template-columns: 1fr 1.35fr; gap: 1rem; align-items: start; }
+.maps:has(> .map-frame[hidden]) { grid-template-columns: 1fr; max-width: 40rem; }
+.map-frame { border: 1px solid var(--edge); background: #fff; }
+.river-map svg { display: block; width: 100%; height: auto; max-height: 80vh; }
+.river-map figcaption { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 1rem 2.5rem; margin-top: 1.4rem; }
+.river-map figcaption h3 { margin: 0 0 .6rem; font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 600; color: var(--blue); font-variation-settings: "opsz" 72; line-height: 1.1; }
+.map-intro p { margin: 0 0 1rem; font-size: 1.05rem; line-height: 1.5; }
+.spot-key { margin: 0; padding: 0; list-style: none; counter-reset: spot; columns: 2 16rem; column-gap: 2rem; }
+.spot-key li { counter-increment: spot; break-inside: avoid; display: grid; grid-template-columns: 2.1rem 1fr; column-gap: .5rem; padding: .45rem 0; border-top: 1px solid var(--edge); font-size: 1.02rem; line-height: 1.35; }
+.spot-key li::before { content: counter(spot); grid-row: span 2; align-self: start; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: #000; color: #fff; display: grid; place-items: center; font-size: .85rem; font-weight: 600; font-style: normal; }
+.spot-key a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--faint); text-underline-offset: .2em; }
+.spot-key a:hover { text-decoration-color: currentColor; color: var(--blue); }
+.spot-key .count { grid-column: 2; color: var(--quiet); font-style: italic; font-size: .95rem; }
+.map-credit { font-size: .9rem !important; color: var(--quiet); }
+.map-credit a { color: var(--quiet); }
+
+/* Map drawing: line widths stay the same on screen at any zoom */
+.river-map svg path, .river-map svg line, .river-map svg rect, .river-map svg circle { vector-effect: non-scaling-stroke; }
+.river-map .m-bg { fill: #fff; }
+.river-map .m-park { fill: #eef5f0; stroke: none; }
+.river-map .m-pond { fill: #d6eadc; stroke: none; }
+.river-map .m-minor { fill: none; stroke: #e1e5e2; stroke-width: 1.5px; stroke-linecap: round; stroke-linejoin: round; }
+.river-map .m-major { fill: none; stroke: #b9c2bc; stroke-width: 3px; stroke-linecap: round; stroke-linejoin: round; }
+.river-map .m-rail { fill: none; stroke: #9aa39d; stroke-width: 1.2px; stroke-dasharray: 6 4; }
+.river-map .m-brook { fill: none; stroke: #7fa98c; stroke-width: 1.2px; stroke-linecap: round; stroke-linejoin: round; }
+.river-map .m-river { fill: none; stroke: var(--forest); stroke-linecap: round; stroke-linejoin: round; }
+.river-map .m-hoosic { stroke-width: 6px; }
+.river-map .m-green { stroke-width: 4.5px; }
+.river-map .m-label { font-family: inherit; font-style: italic; font-weight: 600; fill: var(--forest); paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+.river-map .m-road { font-family: inherit; fill: #56625b; paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; }
+.river-map .m-box { fill: none; stroke: #000; stroke-width: 1.5px; stroke-dasharray: 4 3; }
+.river-map .m-boxlabel { font-family: inherit; font-style: italic; fill: #000; paint-order: stroke; stroke: #fff; stroke-width: 3px; }
+.river-map .m-furniture .bar { stroke: #000; stroke-width: 3px; }
+.river-map .m-furniture .arrow { fill: #000; }
+.river-map .m-furniture text { fill: #000; font-family: inherit; }
+.river-map .spot { cursor: pointer; }
+.river-map .spot .pin { fill: #000; stroke: #fff; stroke-width: 2px; }
+.river-map .spot text { fill: #fff; text-anchor: middle; font-family: inherit; font-weight: 700; pointer-events: none; }
+.river-map .spot .leader { stroke: #000; stroke-width: 1.2px; }
+.river-map .spot .true-pt { fill: #000; }
+.river-map .spot:hover .pin { fill: var(--forest); }
+.river-map .spot.is-playing .pin { fill: var(--forest); stroke: #000; }
+
+.spot-label small { font-size: 1.05rem !important; line-height: 1.3; }
+.spot-label:focus { outline: none; }
+.spot-label:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+
+@media (max-width: 48rem) {
+  .maps, .river-map figcaption { grid-template-columns: 1fr; }
+  .river-map svg { max-height: none; }
+}
+@media (forced-colors: active) {
+  .river-map .m-river { stroke: CanvasText; }
+  .river-map .spot .pin { fill: CanvasText; stroke: Canvas; }
+  .river-map .spot text { fill: Canvas; }
+  .spot-key li::before { forced-color-adjust: none; background: CanvasText; color: Canvas; }
+}

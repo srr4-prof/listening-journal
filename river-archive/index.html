@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>River Archive — Radical Sonics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="river.css">
+</head>
+<body>
+<a class="skip" href="#archive">Skip to the recordings</a>
+
+<header class="cover" id="top">
+  <div class="cover-top"><span>Radical Sonics</span><a class="cover-section" href="../">Listening Journal</a><span>Free Audio Archive</span></div>
+  <h1 class="cover-title"><span class="visually-hidden">River Archive</span><span aria-hidden="true">River</span><span aria-hidden="true">Archive</span></h1>
+  <div class="cover-foot"><span>Field recordings of the Hoosic River Watershed</span><a class="open" href="#archive">Enter the archive</a></div>
+</header>
+
+<main class="archive" id="archive" tabindex="-1">
+  <div class="archive-head">
+    <h2>Recordings</h2>
+    <div class="search">
+      <label for="q">Search titles, descriptions and sounds</label>
+      <input id="q" type="search" autocomplete="off" placeholder="splash, birds, hydrophone…">
+    </div>
+  </div>
+
+  <figure class="river-map" id="map-figure" aria-labelledby="map-title" hidden>
+    <div class="maps" aria-hidden="true">
+      <div class="map-frame"><svg id="map-overview" xmlns="http://www.w3.org/2000/svg"></svg></div>
+      <div class="map-frame" id="map-detail-wrap"><svg id="map-detail" xmlns="http://www.w3.org/2000/svg"></svg></div>
+    </div>
+    <figcaption>
+      <div class="map-intro">
+        <h3 id="map-title">Where they were recorded</h3>
+        <p id="map-text"></p>
+        <p class="map-credit">Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors</p>
+      </div>
+      <ol class="spot-key" id="spot-key" aria-label="Recording spots"></ol>
+    </figcaption>
+  </figure>
+
+  <div class="controls">
+    <div class="mics" role="group" aria-label="Show recordings made with">
+      <span class="controls-label" aria-hidden="true">Microphone</span>
+      <div id="mics"></div>
+    </div>
+    <div class="selects">
+      <label>Order by
+        <select id="order">
+          <option value="title">Title</option>
+          <option value="date">Date</option>
+          <option value="river">Upstream to downstream</option>
+        </select>
+      </label>
+    </div>
+  </div>
+
+  <p class="license">Every recording here is free to use, for anything, with no permission or credit needed. They are dedicated to the public domain under <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>.</p>
+  <p class="status" id="status" aria-live="polite"></p>
+  <div id="list"></div>
+
+  <footer class="colophon">
+    <span id="colophon-text"></span>
+    <a href="../">Listening Journal</a>
+  </footer>
+</main>
+
+<div id="announcer" class="visually-hidden" aria-live="polite"></div>
+
+<script src="river-map.js"></script>
+<script src="river.js"></script>
+</body>
+</html>
