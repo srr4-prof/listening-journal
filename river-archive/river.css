@@ -214,3 +214,4 @@ mark { background: none; color: var(--blue); font-weight: 700; }
 @media (max-width: 40rem) { .credits .term { grid-template-columns: 1fr; } .credits h3 { margin-bottom: .5rem; } }
 
 .license.land { margin-top: .8rem; }
+.license.land-more { margin-top: .8rem; }
