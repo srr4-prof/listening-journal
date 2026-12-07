@@ -212,3 +212,5 @@ mark { background: none; color: var(--blue); font-weight: 700; }
 .credits ul { margin: 0; padding: 0; list-style: none; columns: 3 12rem; column-gap: 2rem; }
 .credits li { padding: .15rem 0; font-size: 1.2rem; line-height: 1.4; break-inside: avoid; }
 @media (max-width: 40rem) { .credits .term { grid-template-columns: 1fr; } .credits h3 { margin-bottom: .5rem; } }
+
+.license.land { margin-top: .8rem; }
